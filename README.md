@@ -4,6 +4,8 @@ A working showcase of one master agent that runs a company's daily requests, wit
 time, each for a reason. It is the companion project to the blog post
 [Before you build an army of agents, build one that is in charge.](https://www.nataliecheong.com/blog/one-master-agent-first)
 
+**[Try the live demo](https://nataliecheong.github.io/AI_Master_Agent/)** in your browser. It runs as a scripted demo; the real master agent, checks and brain files run when you start the Python server.
+
 ![The team growing in a 3D view. The master agent runs the day alone, then a ticket replies worker is added and has a result sent back, then two order check workers are added and run in parallel.](docs/demo.gif)
 
 The recording shows the first steps of the story, sped up:
@@ -97,8 +99,9 @@ python -m master_agent.server
 Two Claude models then appear in the model switch. The model writes the ticket replies, reads the contracts and
 words the final answer. Who does which job, and whether a result passes, is decided in code.
 
-The `docs/` folder also works as a static site with no backend (for example on GitHub Pages). In that case the
-page says so and follows a script in the browser.
+The `docs/` folder also works as a static site with no backend, which is how the
+[live demo](https://nataliecheong.github.io/AI_Master_Agent/) is served. In that case the page says so and follows
+a script in the browser.
 
 ## Tests
 
