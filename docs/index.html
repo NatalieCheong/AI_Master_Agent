@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company Brain · one master agent first</title>
+<meta name="description" content="One master agent that holds a company's brain, with workers added one at a time, each for a reason. A working showcase with a 3D live view.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+<div class="brand"><h1>Company Brain</h1><span>A one-agent-in-charge showcase by Natalie Cheong · Sample Pantry Co, sample data</span></div>
+<div class="controls"><div class="mode"><span id="ml">Structure</span>
+<div class="seg" role="group" aria-labelledby="ml">
+<button type="button" data-mode="master" aria-pressed="true">One agent in charge</button>
+<button type="button" data-mode="chat" aria-pressed="false">Group chat</button>
+</div></div>
+<div class="mode"><span id="mdl">Model underneath</span>
+<div class="seg" role="group" aria-labelledby="mdl" id="models">
+</div></div></div>
+</div><div class="banner"><div id="banner"></div></div></header>
+<section class="story" id="story" aria-label="How the team grows">
+<div class="storyhead"><div><h2>How the team grows</h2><p id="hint"></p></div><div class="btns"><button type="button" id="restart" class="ghost">Start again</button><button type="button" id="play" class="playbtn">Play the whole story</button></div></div>
+<ol id="timeline"></ol>
+</section>
+<main class="wrap">
+<section class="card chat" aria-label="You and the agents">
+<div class="head"><h2 id="chat-title">Master agent</h2><span>Sample Pantry Co · food and drinks maker</span></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="sugg"><p>The one workflow</p><div class="chips" id="chips"></div></div>
+</section>
+<div class="monitor">
+<section class="stage" aria-label="Live view of the company">
+<canvas id="scene" role="img" aria-label="Three-dimensional view of the company. With one agent in charge, a goal goes from you to the master agent, which starts alone; as workers are added, briefs go out to them, results come back to be checked, and one checked answer returns to you. In group chat, six agents message one another and nobody owns the result."></canvas>
+<div class="legend"><div><span><i style="background:#2FD9FF"></i>Goal or brief</span><span><i style="background:#EAF6FF"></i>Result</span><span><i style="background:#FF4FD8"></i>Sent back, or unowned message</span><span><i style="border:2px solid #9D7BFF"></i>Company brain</span><span>Drag to rotate</span></div><div id="sc-count"></div></div>
+</section>
+<div class="grid2">
+<section class="card wide"><div class="head"><h2 id="work-title">Handoffs</h2><span id="work-sub"></span></div><div class="cards" id="cards"></div><ul class="thread" id="thread" hidden></ul></section>
+<div class="side"><section class="card" id="growcard"><div class="head"><h2>When to add a worker</h2><span id="grow-sub"></span></div><ul class="brain" id="grow"></ul></section>
+<section class="card"><div class="head"><h2>Company brain</h2><span id="brain-sub">Files the business owns</span></div><ul class="brain" id="brain"></ul></section></div>
+</div>
+</div>
+</main>
+<p class="foot">Sample Pantry Co is fictional and all figures are sample data. Companion to the post <a href="https://www.nataliecheong.com/blog/one-master-agent-first">Before you build an army of agents, build one that is in charge.</a></p>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
