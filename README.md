@@ -20,20 +20,7 @@ food. All figures are sample data.
 A picture of an AI-run business often has many agents all messaging one another. The post argues for a different
 start: build one agent that is in charge, and add others only when that one needs help.
 
-```mermaid
-flowchart LR
-    Y[You<br/>set the goal, approve] --> M[Master agent<br/>briefs, then checks]
-    B[(Company brain<br/>files you own)] --- M
-    M -- brief --> W1[Ticket replies worker]
-    M -- brief --> W2[Order check workers]
-    M -- brief --> W3[Credit notes worker<br/>own permissions]
-    M -- brief --> W4[Contract readers]
-    W1 -. result .-> M
-    W2 -. result .-> M
-    W3 -. result .-> M
-    W4 -. result .-> M
-    M -- checked answer --> Y
-```
+![How the system is arranged. You give the master agent a goal and get back a checked answer. The master agent holds the company brain, sends a brief to each worker and receives each result. The workers are the ticket replies worker, the order check workers, the credit notes worker with its own permissions, and the contract readers. Workers never talk to each other.](docs/diagram.png)
 
 Workers never talk to each other. Every message goes to or from the master agent.
 
